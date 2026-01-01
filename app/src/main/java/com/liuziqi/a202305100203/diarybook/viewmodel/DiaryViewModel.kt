@@ -8,13 +8,32 @@ import kotlinx.coroutines.launch
 class DiaryViewModel(private val repository: DiaryRepository) : ViewModel() {
 
     private val _searchQuery = MutableLiveData<String>("")
-    val searchQuery: LiveData<String> = _searchQuery
+    private val _allDiaries = repository.allDiaries
 
-    val diaries: LiveData<List<DiaryEntity>> = Transformations.switchMap(_searchQuery) { query ->
-        if (query.isNullOrBlank()) {
-            repository.allDiaries
-        } else {
-            repository.searchDiaries(query)
+    val diaries: LiveData<List<DiaryEntity>> = MediatorLiveData<List<DiaryEntity>>().apply {
+        addSource(_searchQuery) { query ->
+            if (query.isNullOrBlank()) {
+                value = _allDiaries.value ?: emptyList()
+            } else {
+                // 这里需要实现搜索逻辑
+                // 暂时先显示所有日记
+                value = _allDiaries.value?.filter {
+                    it.title.contains(query, ignoreCase = true) ||
+                            it.content.contains(query, ignoreCase = true)
+                } ?: emptyList()
+            }
+        }
+
+        addSource(_allDiaries) { diaries ->
+            val query = _searchQuery.value
+            if (query.isNullOrBlank()) {
+                value = diaries
+            } else {
+                value = diaries.filter {
+                    it.title.contains(query, ignoreCase = true) ||
+                            it.content.contains(query, ignoreCase = true)
+                }
+            }
         }
     }
 
@@ -32,10 +51,6 @@ class DiaryViewModel(private val repository: DiaryRepository) : ViewModel() {
 
     fun delete(diary: DiaryEntity) = viewModelScope.launch {
         repository.delete(diary)
-    }
-
-    fun deleteById(id: Int) = viewModelScope.launch {
-        repository.deleteById(id)
     }
 }
 
