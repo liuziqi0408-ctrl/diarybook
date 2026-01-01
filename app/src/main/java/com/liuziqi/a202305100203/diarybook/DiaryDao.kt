@@ -2,7 +2,6 @@ package com.liuziqi.a202305100203.diarybook
 
 import androidx.lifecycle.LiveData
 import androidx.room.*
-import java.util.Date
 
 @Dao
 interface DiaryDao {

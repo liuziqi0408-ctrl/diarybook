@@ -5,7 +5,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.card.MaterialCardView
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -21,20 +20,19 @@ class DiaryAdapter(
         private val tvTitle: TextView = itemView.findViewById(R.id.tvTitle)
         private val tvContent: TextView = itemView.findViewById(R.id.tvContent)
         private val tvDate: TextView = itemView.findViewById(R.id.tvDate)
-        private val cardView: MaterialCardView = itemView.findViewById(R.id.cardView)
 
         fun bind(diary: DiaryEntity) {
             tvTitle.text = diary.title
             tvContent.text = diary.content
-            tvDate.text = dateFormat.format(diary.updatedAt)
+            tvDate.text = dateFormat.format(Date(diary.updatedAt))
 
             itemView.setOnClickListener {
-                onItemClick(diary)
+                this@DiaryAdapter.onItemClick(diary)
             }
 
             // 添加左滑删除功能
             itemView.setOnLongClickListener {
-                onItemDelete(diary)
+                this@DiaryAdapter.onItemDelete(diary)
                 true
             }
         }
