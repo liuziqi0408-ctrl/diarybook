@@ -1,3 +1,15 @@
 <resources>
-    <string name="app_name">Diarybook</string>
+    <string name="app_name">日记本</string>
+    <string name="add_diary">添加日记</string>
+    <string name="save">保存</string>
+    <string name="cancel">取消</string>
+    <string name="hint_title">标题</string>
+    <string name="hint_content">写下你的心情...</string>
+    <string name="search_hint">搜索日记...</string>
+    <string name="empty_diary">还没有日记，点击右下角按钮开始记录</string>
+    <string name="delete">删除</string>
+    <string name="confirm_delete">确定删除这篇日记吗？</string>
+    <string name="yes">是</string>
+    <string name="no">否</string>
+    <string name="student_info">202305100203 刘子齐</string>
 </resources>
