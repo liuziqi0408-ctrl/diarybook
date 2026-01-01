@@ -18,7 +18,7 @@
             app:title="写日记"
             app:titleTextColor="@color/white"
             app:navigationIcon="@drawable/ic_back"
-            app:navigationTint="@color/white" />
+            app:navigationIconTint="@color/white" />
 
     </com.google.android.material.appbar.AppBarLayout>
 
